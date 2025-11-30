@@ -110,4 +110,4 @@ The raymarching shader includes:
 
 ## License
 
-MIT
+APACHE-2.0
