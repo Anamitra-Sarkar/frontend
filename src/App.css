@@ -1,5 +1,6 @@
 /* ============================================================
    CHROMATIC FERROFLUID - Main Application Styles
+   Living Marbled Silk Canvas Background
    ============================================================ */
 
 /* Reset and Base */
@@ -50,6 +51,72 @@ html, body {
 
 .overlay > * {
   pointer-events: auto;
+}
+
+/* ============================================================
+   TEXT CONTRAST OVERLAY
+   Subtle gradient overlay to ensure hero text legibility
+   ============================================================ */
+.text-contrast-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.2) 30%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ============================================================
+   MOTION TOGGLE BUTTON
+   Accessibility control for animation preferences
+   ============================================================ */
+.motion-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.motion-toggle:hover,
+.motion-toggle:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  outline: none;
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.motion-toggle-icon {
+  font-size: 0.6rem;
+  opacity: 0.8;
+}
+
+.motion-toggle-text {
+  opacity: 0.8;
 }
 
 /* Scroll Indicator */
@@ -205,9 +272,22 @@ html, body {
   .scroll-line {
     height: 40px;
   }
+  
+  .motion-toggle {
+    bottom: 2rem;
+    left: 2rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.65rem;
+  }
+  
+  .text-contrast-overlay {
+    height: 60%;
+  }
 }
 
-/* Accessibility - Reduced motion */
+/* ============================================================
+   ACCESSIBILITY - Reduced motion
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   .scroll-line,
   .loader-text,
@@ -218,4 +298,15 @@ html, body {
   .loader {
     animation: fade-out 0.5s ease-out 1s forwards;
   }
+}
+
+/* App-level reduced motion class (user toggle) */
+.app.reduced-motion .scroll-line,
+.app.reduced-motion .loader-text,
+.app.reduced-motion .loader-progress {
+  animation: none;
+}
+
+.app.reduced-motion .loader {
+  animation: fade-out 0.5s ease-out 1s forwards;
 }
